@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom Scheduling System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Smart Classroom Scheduler</h1>
+            </div>
+            <nav>
+                <button id="dashboardBtn" class="nav-btn active"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+                <button id="scheduleBtn" class="nav-btn"><i class="fas fa-calendar-plus"></i> Schedule</button>
+                <button id="timetableViewBtn" class="nav-btn"><i class="fas fa-table"></i> Timetable</button>
+                <button id="manageBtn" class="nav-btn"><i class="fas fa-cog"></i> Manage</button>
+            </nav>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="content-section active">
+            <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Classrooms</h3>
+                    <p id="totalClassrooms">0</p>
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Faculty</h3>
+                    <p id="totalFaculty">0</p>
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="stat-card">
+                    <h3>Scheduled Classes</h3>
+                    <p id="scheduledClasses">0</p>
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-card">
+                    <h3>Today's Classes</h3>
+                    <p id="todaysClasses">0</p>
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <div class="action-buttons">
+                    <button id="quickSchedule" class="action-btn">
+                        <i class="fas fa-plus-circle"></i> New Schedule
+                    </button>
+                    <button id="quickView" class="action-btn">
+                        <i class="fas fa-eye"></i> View Timetable
+                    </button>
+                    <button id="quickManage" class="action-btn">
+                        <i class="fas fa-cogs"></i> Manage Data
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="scheduleSection" class="content-section">
+            <h2><i class="fas fa-calendar-plus"></i> Schedule New Class</h2>
+            <div class="form-container">
+                <form id="scheduleForm">
+                    <div class="form-group">
+                        <label for="subject"><i class="fas fa-book"></i> Subject</label>
+                        <input type="text" id="subject" required placeholder="Enter subject name">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="faculty"><i class="fas fa-user-tie"></i> Faculty</label>
+                            <select id="faculty" required>
+                                <option value="">Select Faculty</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="batch"><i class="fas fa-users"></i> Batch</label>
+                            <select id="batch" required>
+                                <option value="">Select Batch</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="classroom"><i class="fas fa-door-open"></i> Classroom</label>
+                            <select id="classroom" required>
+                                <option value="">Select Classroom</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="capacity"><i class="fas fa-chair"></i> Capacity</label>
+                            <input type="number" id="capacity" readonly placeholder="Auto-filled">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="day"><i class="fas fa-calendar-day"></i> Day</label>
+                            <select id="day" required>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeSlot"><i class="fas fa-clock"></i> Time Slot</label>
+                            <select id="timeSlot" required>
+                                <option value="9:00-10:00">9:00 AM - 10:00 AM</option>
+                                <option value="10:00-11:00">10:00 AM - 11:00 AM</option>
+                                <option value="11:00-12:00">11:00 AM - 12:00 PM</option>
+                                <option value="12:00-13:00">12:00 PM - 1:00 PM</option>
+                                <option value="14:00-15:00">2:00 PM - 3:00 PM</option>
+                                <option value="15:00-16:00">3:00 PM - 4:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-check-circle"></i> Schedule Class
+                    </button>
+                    <button type="button" id="checkAvailability" class="secondary-btn">
+                        <i class="fas fa-search"></i> Check Availability
+                    </button>
+                </form>
+                
+                <!-- Clash Detection Results -->
+                <div id="clashResults" class="clash-results" style="display: none;">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Clash Detection Results</h3>
+                    <div id="clashMessages"></div>
+                    <div id="suggestions" class="suggestions"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timetable View Section -->
+        <section id="timetableViewSection" class="content-section">
+            <h2><i class="fas fa-table"></i> Class Timetable</h2>
+            <div class="controls">
+                <select id="viewDay">
+                    <option value="all">All Days</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                </select>
+                <select id="viewClassroom">
+                    <option value="all">All Classrooms</option>
+                </select>
+                <button id="refreshTimetable" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <div class="timetable-container">
+                <div id="timetable"></div>
+            </div>
+        </section>
+
+        <!-- Management Section -->
+        <section id="manageSection" class="content-section">
+            <h2><i class="fas fa-cog"></i> Manage Data</h2>
+            <div class="management-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="classrooms"><i class="fas fa-door-open"></i> Classrooms</button>
+                    <button class="tab-btn" data-tab="faculty"><i class="fas fa-user-tie"></i> Faculty</button>
+                    <button class="tab-btn" data-tab="batches"><i class="fas fa-users"></i> Batches</button>
+                </div>
+                
+                <div class="tab-content active" id="classroomsTab">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Classroom</h3>
+                    <form id="addClassroomForm">
+                        <input type="text" placeholder="Room Number" id="roomNumber" required>
+                        <input type="number" placeholder="Capacity" id="roomCapacity" required>
+                        <input type="text" placeholder="Type (Lab/Lecture)" id="roomType">
+                        <button type="submit" class="add-btn">Add Classroom</button>
+                    </form>
+                    
+                    <h3><i class="fas fa-list"></i> Existing Classrooms</h3>
+                    <div id="classroomsList"></div>
+                </div>
+                
+                <div class="tab-content" id="facultyTab">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Faculty</h3>
+                    <form id="addFacultyForm">
+                        <input type="text" placeholder="Faculty Name" id="facultyName" required>
+                        <input type="email" placeholder="Email" id="facultyEmail">
+                        <input type="text" placeholder="Department" id="facultyDept">
+                        <button type="submit" class="add-btn">Add Faculty</button>
+                    </form>
+                    
+                    <h3><i class="fas fa-list"></i> Existing Faculty</h3>
+                    <div id="facultyList"></div>
+                </div>
+                
+                <div class="tab-content" id="batchesTab">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Batch</h3>
+                    <form id="addBatchForm">
+                        <input type="text" placeholder="Batch Name" id="batchName" required>
+                        <input type="number" placeholder="Number of Students" id="batchStrength" required>
+                        <input type="text" placeholder="Course" id="batchCourse">
+                        <button type="submit" class="add-btn">Add Batch</button>
+                    </form>
+                    
+                    <h3><i class="fas fa-list"></i> Existing Batches</h3>
+                    <div id="batchesList"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
